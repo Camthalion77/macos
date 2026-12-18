@@ -1,7 +1,10 @@
 # syntax=docker/dockerfile:1.19
 
+FROM qemux/qemu:7.50 AS qemu
+RUN rm -f /usr/bin/qemu-system-x86_64
+
 FROM scratch AS base
-COPY --from=qemux/qemu:7.50 --exclude=usr/bin/qemu-system-x86_64 / /
+COPY --from=qemu / /
 
 ARG VERSION_ARG="0.0"
 ARG VERSION_VM_HIDE="2.0.0"
